@@ -118,6 +118,7 @@ class PublicInterfaceTests(unittest.TestCase):
                 modes = {(entry.external_attr >> 16) & 0o777 for entry in archive.infolist()}
             self.assertIn("market-competitive-analysis-skill/SKILL.md", names)
             self.assertFalse(any("__pycache__" in name or name.endswith(".pyc") for name in names))
+            self.assertFalse(any("/assets/readme/" in name for name in names))
             self.assertEqual(modes, {0o644})
 
     def test_repository_skill_and_readme_contracts(self) -> None:

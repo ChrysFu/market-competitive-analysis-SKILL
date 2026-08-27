@@ -15,6 +15,7 @@ Evidence-led Chinese market research and competitive analysis for Agent Skills h
 - [简体中文](#简体中文)
   - [概览](#zh-overview)
   - [核心能力](#zh-capabilities)
+  - [报告预览](#zh-report-preview)
   - [安装](#zh-installation)
   - [使用](#zh-usage)
   - [报告契约](#zh-report-contract)
@@ -25,6 +26,7 @@ Evidence-led Chinese market research and competitive analysis for Agent Skills h
 - [English](#english)
   - [Overview](#en-overview)
   - [Capabilities](#en-capabilities)
+  - [Report preview](#en-report-preview)
   - [Installation](#en-installation)
   - [Usage](#en-usage)
   - [Report contract](#en-report-contract)
@@ -56,6 +58,14 @@ Skill 默认启用最近三个自然月的竞争情报，并将准确起止日�
 - **证据分层：** 重要结论明确标为`事实`、`推断`或`未知`；缺失数据不会自动记为零分。
 - **近期性控制：** 最近窗口按三个自然月计算，不使用固定 90 天；旧事件的近期转载仍归入历史基线。
 - **可验证输出：** 自带标准库 Python 校验器，检查报告章节、元数据、时间窗、证据编号、来源状态和未替换占位符。
+
+<a id="zh-report-preview"></a>
+
+### 报告预览
+
+[![真实前向测试报告的摘要预览](assets/readme/report-preview.png)](assets/readme/report-preview.png)
+
+该图来自本项目的真实前向测试报告，展示执行摘要、关键比较、证据编号和最近三个自然月窗口。它是报告第一页风格的摘要预览，不替代完整证据台账、来源与限制说明。
 
 <a id="zh-installation"></a>
 
@@ -139,15 +149,11 @@ cp -R market-competitive-analysis-SKILL "${CODEX_HOME:-$HOME/.codex}/skills/mark
 
 ### 工作流
 
-```mermaid
-flowchart LR
-    A[决策与范围] --> B[标准或深度模式]
-    B --> C[能力盘点与来源路由]
-    C --> D[有界检索与证据台账]
-    D --> E[事实 / 推断 / 未知]
-    E --> F[Markdown 报告]
-    F --> G[结构与证据校验]
-```
+[![证据驱动的市场与竞品研究流程](assets/readme/research-workflow-zh.drawio.png)](assets/readme/research-workflow-zh.drawio.png)
+
+流程从决策问题和研究模式开始，经能力盘点、来源路由、有界检索和证据台账进入比较与战略分析。交付门槛未通过时，只对高影响缺口执行定向验证，而不是无限扩展检索。
+
+可编辑源文件：[research-workflow-zh.drawio](assets/readme/research-workflow-zh.drawio)
 
 研究循环会在新查询不再增加重要主张、来源或矛盾时停止。标准模式进行一轮压力测试，深度模式最多进行两轮；剩余缺口会进入“未知与后续研究行动”。
 
@@ -192,6 +198,12 @@ market-competitive-analysis-SKILL/
 ├── SKILL.md
 ├── agents/openai.yaml
 ├── assets/report-template.md
+├── assets/readme/
+│   ├── report-preview.png
+│   ├── research-workflow-zh.drawio
+│   ├── research-workflow-zh.drawio.png
+│   ├── research-workflow-en.drawio
+│   └── research-workflow-en.drawio.png
 ├── references/
 │   ├── analysis-frameworks.md
 │   ├── evidence-policy.md
@@ -241,6 +253,14 @@ Recent intelligence is enabled by default and uses the exact three-calendar-mont
 - **Evidence layers:** Material conclusions are labeled as `Fact`, `Inference`, or `Unknown`; missing data is not converted into a zero score.
 - **Recency discipline:** The recent window is three calendar months, not a fixed 90 days. Recent republication does not turn an old event into a recent event.
 - **Validated output:** A standard-library Python CLI checks report sections, metadata, date windows, evidence IDs, source outcomes, and unresolved placeholders.
+
+<a id="en-report-preview"></a>
+
+### Report preview
+
+[![Summary preview of a real forward-test report](assets/readme/report-preview.png)](assets/readme/report-preview.png)
+
+This image comes from the project's real forward-test report and shows its executive findings, decision matrix, evidence IDs, and three-calendar-month window. It is a first-page-style summary preview, not a substitute for the full evidence ledger, sources, and limitations.
 
 <a id="en-installation"></a>
 
@@ -326,15 +346,11 @@ Material facts use stable IDs such as `E001`. Source lanes report `ok`, `partial
 
 ### Workflow
 
-```mermaid
-flowchart LR
-    A[Decision and scope] --> B[Standard or deep mode]
-    B --> C[Capability inventory and source routing]
-    C --> D[Bounded retrieval and evidence ledger]
-    D --> E[Fact / Inference / Unknown]
-    E --> F[Markdown report]
-    F --> G[Structure and evidence validation]
-```
+[![Evidence-led market and competitive research workflow](assets/readme/research-workflow-en.drawio.png)](assets/readme/research-workflow-en.drawio.png)
+
+The workflow starts with the decision question and research mode, then moves through capability inventory, source routing, bounded retrieval, and the evidence ledger into comparative and strategic analysis. A failed delivery gate triggers targeted validation of high-impact gaps rather than unbounded retrieval.
+
+Editable source: [research-workflow-en.drawio](assets/readme/research-workflow-en.drawio)
 
 The research loop stops when another query family no longer adds a material claim, source, or contradiction. Standard mode runs one stress pass; deep mode runs no more than two. Remaining gaps become explicit unknowns and next research actions.
 
@@ -379,6 +395,12 @@ market-competitive-analysis-SKILL/
 ├── SKILL.md
 ├── agents/openai.yaml
 ├── assets/report-template.md
+├── assets/readme/
+│   ├── report-preview.png
+│   ├── research-workflow-zh.drawio
+│   ├── research-workflow-zh.drawio.png
+│   ├── research-workflow-en.drawio
+│   └── research-workflow-en.drawio.png
 ├── references/
 │   ├── analysis-frameworks.md
 │   ├── evidence-policy.md

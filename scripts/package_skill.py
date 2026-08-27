@@ -26,6 +26,8 @@ def iter_skill_files(root: Path) -> list[Path]:
             relative = path.relative_to(root)
             if not path.is_file():
                 continue
+            if relative.parts[:2] == ("assets", "readme"):
+                continue
             if SKIP_PARTS.intersection(relative.parts) or path.suffix in SKIP_SUFFIXES:
                 continue
             paths.append(path)
