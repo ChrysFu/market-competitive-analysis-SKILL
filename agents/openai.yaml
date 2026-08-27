@@ -1,0 +1,4 @@
+interface:
+  display_name: "市场与竞品研究"
+  short_description: "面向创业、产品、市场与增长团队的证据化市场调研和竞品分析"
+  default_prompt: "使用 $market-competitive-analysis-skill 生成一份基于证据的中文市场调研与竞品分析。"
