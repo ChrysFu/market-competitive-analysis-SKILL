@@ -268,7 +268,7 @@ def validate(text: str) -> Result:
     if ledger_body and ledger_table is None:
         result.errors.append("Evidence ledger table is missing required columns")
 
-    defined_ids: set[str] = set()
+    first_rows: dict[str, int] = {}
     if ledger_table:
         header, rows = ledger_table
         normalized_header = [normalize_cell(cell) for cell in header]
@@ -279,13 +279,18 @@ def validate(text: str) -> Result:
             if not re.fullmatch(r"E\d{3,}", evidence_id):
                 result.errors.append(f"Evidence ledger row {row_number} has an invalid evidence ID")
                 continue
-            defined_ids.add(evidence_id)
+            first_row = first_rows.setdefault(evidence_id, row_number)
+            if first_row != row_number:
+                result.errors.append(
+                    f"Duplicate evidence ID {evidence_id} in ledger rows {first_row} and {row_number}"
+                )
             empty_columns = [header[index] for index, cell in enumerate(row) if not cell.strip()]
             if empty_columns:
                 result.errors.append(
                     f"Evidence ledger row {evidence_id} has empty required cells: " + ", ".join(empty_columns)
                 )
 
+    defined_ids = first_rows.keys()
     if not defined_ids:
         result.errors.append("Evidence ledger defines no IDs such as E001")
     report_without_ledger = text.replace(ledger_body, "", 1) if ledger_body else text

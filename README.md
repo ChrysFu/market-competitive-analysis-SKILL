@@ -57,7 +57,7 @@ Skill 默认启用最近三个自然月的竞争情报，并将准确起止日�
 - **工具可降级：** 支持本地资料、结构化 API、网页搜索、浏览器、社区来源和图片搜索；可选通道不可用时继续执行，并记录状态与限制。
 - **证据分层：** 重要结论明确标为`事实`、`推断`或`未知`；缺失数据不会自动记为零分。
 - **近期性控制：** 最近窗口按三个自然月计算，不使用固定 90 天；旧事件的近期转载仍归入历史基线。
-- **可验证输出：** 自带标准库 Python 校验器，检查报告章节、元数据、时间窗、证据编号、来源状态和未替换占位符。
+- **可验证输出：** 自带标准库 Python 校验器，检查报告章节、元数据、时间窗、证据编号、来源状态和未替换占位符。正文可多次引用同一证据；台账中每个编号只能定义一次，重复时会显示首次和重复出现的数据行号。
 
 <a id="zh-report-preview"></a>
 
@@ -252,7 +252,7 @@ Recent intelligence is enabled by default and uses the exact three-calendar-mont
 - **Graceful degradation:** Local documents, structured APIs, web search, browsers, community sources, and image search are optional capabilities with explicit outcome states.
 - **Evidence layers:** Material conclusions are labeled as `Fact`, `Inference`, or `Unknown`; missing data is not converted into a zero score.
 - **Recency discipline:** The recent window is three calendar months, not a fixed 90 days. Recent republication does not turn an old event into a recent event.
-- **Validated output:** A standard-library Python CLI checks report sections, metadata, date windows, evidence IDs, source outcomes, and unresolved placeholders.
+- **Validated output:** A standard-library Python CLI checks report sections, metadata, date windows, evidence IDs, source outcomes, and unresolved placeholders. The report may cite an ID repeatedly, but the ledger must define it once. Duplicate definitions report both data row numbers.
 
 <a id="en-report-preview"></a>
 

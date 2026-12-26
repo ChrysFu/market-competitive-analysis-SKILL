@@ -74,6 +74,13 @@ class PublicInterfaceTests(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         self.assertIn('"valid": true', completed.stdout)
 
+    def test_duplicate_evidence_definition_identifies_both_rows(self) -> None:
+        row = next(line for line in VALID_REPORT.splitlines() if line.startswith("| E001 |"))
+        other = row.replace("产品说明", "另一份资料")
+        completed = self.run_validator(VALID_REPORT.replace(row, row + "\n" + other))
+        self.assertEqual(completed.returncode, 1)
+        self.assertIn("Duplicate evidence ID E001 in ledger rows 1 and 2", completed.stdout)
+
     def test_invalid_calendar_window_fails(self) -> None:
         completed = self.run_validator(VALID_REPORT.replace("2026-05-27 至 2026-08-27", "2026-05-28 至 2026-08-27"))
         self.assertEqual(completed.returncode, 1)
